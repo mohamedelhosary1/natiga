@@ -52,12 +52,12 @@
       inp.value = state.names[i];
       inp.maxLength = 18;
       inp.setAttribute('aria-label', 'اسم اللاعب ' + (i + 1));
-      (function (idx) {
-        inp.addEventListener('input', function () {
-          state.names[idx] = inp.value;
+      (function (idx, el) {
+        el.addEventListener('input', function () {
+          state.names[idx] = el.value;
           save();
         });
-      })(i);
+      })(i, inp);
       wrap.appendChild(inp);
       namesEl.appendChild(wrap);
     }
@@ -78,15 +78,15 @@
         inp.setAttribute('autocomplete', 'off');
         inp.setAttribute('aria-label', 'رقم');
         inp.value = state.rows[r][c];
-        (function (ri, ci) {
-          inp.addEventListener('input', function () {
-            var v = digits(inp.value);
-            if (v !== inp.value) inp.value = v;
+        (function (ri, ci, el) {
+          el.addEventListener('input', function () {
+            var v = digits(el.value);
+            if (v !== el.value) el.value = v;
             state.rows[ri][ci] = v;
             updateTotals();
             save();
           });
-        })(r, c);
+        })(r, c, inp);
         wrap.appendChild(inp);
         row.appendChild(wrap);
       }
